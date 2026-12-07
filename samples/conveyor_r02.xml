@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS / Machine Expert" productVersion="3.5.19.0" creationDateTime="2026-02-15T14:22:00" />
+  <contentHeader name="ConveyorLine_R02" version="1.1.0.0" modificationDateTime="2026-02-15T14:25:00" author="EngineerB">
+    <coordinateInfo>
+      <fbd><scaling x="1" y="1" /></fbd>
+      <ld><scaling x="1" y="1" /></ld>
+      <sfc><scaling x="1" y="1" /></sfc>
+    </coordinateInfo>
+  </contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name="E_SensorMode">
+        <baseType>
+          <enum>
+            <values>
+              <value name="PHOTOELECTRIC" value="0" />
+              <value name="INDUCTIVE" value="1" />
+              <value name="LASER" value="2" />
+            </values>
+          </enum>
+        </baseType>
+      </dataType>
+      <dataType name="ST_ConveyorParam">
+        <baseType>
+          <struct>
+            <variable name="eSensorMode">
+              <type><derived name="E_SensorMode" /></type>
+              <initialValue><simpleValue value="E_SensorMode.PHOTOELECTRIC" /></initialValue>
+            </variable>
+            <variable name="tDebounce">
+              <type><TIME /></type>
+              <initialValue><simpleValue value="TIME#100ms" /></initialValue>
+            </variable>
+            <variable name="rMaxSpeedHz">
+              <type><REAL /></type>
+              <initialValue><simpleValue value="60.0" /></initialValue>
+            </variable>
+          </struct>
+        </baseType>
+      </dataType>
+    </dataTypes>
+    <pous>
+      <pou name="FB_Conveyor" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xEnable"><type><BOOL /></type></variable>
+            <variable name="xPartSensor"><type><BOOL /></type></variable>
+            <variable name="xEmergencyOk"><type><BOOL /></type></variable>
+            <variable name="stParam"><type><derived name="ST_ConveyorParam" /></type></variable>
+          </inputVars>
+          <outputVars>
+            <variable name="xMotorCmd"><type><BOOL /></type></variable>
+            <variable name="xFault"><type><BOOL /></type></variable>
+          </outputVars>
+          <localVars>
+            <variable name="fbFilter"><type><derived name="TON" /></type></variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">fbFilter(IN := xPartSensor, PT := stParam.tDebounce);
+IF xEnable AND xEmergencyOk AND NOT xFault THEN
+    xMotorCmd := NOT fbFilter.Q;
+ELSE
+    xMotorCmd := FALSE;
+END_IF;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>99999999-9999-9999-9999-999999999999</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/application" handleUnknown="implementation">
+      <resource name="Application">
+        <globalVars name="GVL_IO">
+          <variable name="xStartButton" address="%IX0.0"><type><BOOL /></type></variable>
+          <variable name="xPartSensor" address="%IX0.1"><type><BOOL /></type></variable>
+          <variable name="xEmergencyOk" address="%IX0.2"><type><BOOL /></type></variable>
+          <variable name="xMotorOut" address="%QX0.0"><type><BOOL /></type></variable>
+          <variable name="iLineSpeedRpm" address="%MW10"><type><INT /></type></variable>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/mixedattrsvarlist" handleUnknown="implementation">
+              <MixedAttrsVarList>
+                <globalVars name="GVL_IO" retain="true">
+                  <variable name="udiCycleCount" address="%MD10"><type><UDINT /></type></variable>
+                </globalVars>
+              </MixedAttrsVarList>
+            </data>
+          </addData>
+        </globalVars>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+            <pou name="PRG_Main" pouType="program">
+              <interface>
+                <localVars>
+                  <variable name="fbLineA"><type><derived name="FB_Conveyor" /></type></variable>
+                  <variable name="stLineAParam"><type><derived name="ST_ConveyorParam" /></type></variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">fbLineA(xEnable := GVL_IO.xStartButton, xPartSensor := GVL_IO.xPartSensor, xEmergencyOk := GVL_IO.xEmergencyOk, stParam := stLineAParam);
+GVL_IO.xMotorOut := fbLineA.xMotorCmd;</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>88888888-8888-8888-8888-888888888888</ObjectId>
+                </data>
+              </addData>
+            </pou>
+          </data>
+        </addData>
+      </resource>
+    </data>
+  </addData>
+</project>

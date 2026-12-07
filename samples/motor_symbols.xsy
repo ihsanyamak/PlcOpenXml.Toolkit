@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<VariablesExchangeFile>
+  <fileHeader company="Schneider Automation" product="EcoStruxure Control Expert" dateTime="date_and_time#2026-1-10-8:0:0" content="Variable source file" DTDVersion="41" />
+  <contentHeader name="PumpStation" version="1.0.0" dateTime="date_and_time#2026-1-10-8:0:0" />
+  <dataBlock>
+    <variables name="I_Pump01_Start" typeName="EBOOL" topologicalAddress="%I0.1.0">
+      <comment>Pump 01 start pushbutton</comment>
+    </variables>
+    <variables name="I_Pump01_Stop" typeName="EBOOL" topologicalAddress="%I0.1.1">
+      <comment>Pump 01 stop pushbutton</comment>
+    </variables>
+    <variables name="M_Safety_OK" typeName="EBOOL" topologicalAddress="%M100">
+      <comment>Safety relay healthy</comment>
+    </variables>
+    <variables name="Q_Pump01_Run" typeName="EBOOL" topologicalAddress="%Q0.2.0">
+      <comment>Pump 01 contactor command</comment>
+    </variables>
+    <variables name="MW_Pump01_Status" typeName="WORD" topologicalAddress="%MW200">
+      <comment>Pump 01 status word</comment>
+    </variables>
+    <variables name="MF_Pump01_Flow" typeName="REAL" topologicalAddress="%MF210">
+      <comment>Pump 01 flow rate m3/h</comment>
+    </variables>
+  </dataBlock>
+</VariablesExchangeFile>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<LDExchangeFile>
+  <fileHeader company="Schneider Automation" product="EcoStruxure Control Expert" dateTime="date_and_time#2026-1-10-8:0:0" content="Ladder source file" DTDVersion="41" />
+  <contentHeader name="PumpStation" version="1.0.0" dateTime="date_and_time#2026-1-10-8:0:0" />
+  <program>
+    <identProgram name="PumpInterlock" type="section" task="MAST" />
+    <LDSource nbColumns="11">
+      <networkLD>
+        <typeLine>
+          <shortCircuit>
+            <VLink />
+            <contact typeContact="openContact" contactVariableName="I_Pump01_Start" />
+          </shortCircuit>
+          <contact typeContact="closedContact" contactVariableName="I_Pump01_Stop" />
+          <contact typeContact="openContact" contactVariableName="M_Safety_OK" />
+          <HLink nbCells="7" />
+          <coil typeCoil="coil" coilVariableName="Q_Pump01_Run" />
+        </typeLine>
+        <typeLine>
+          <contact typeContact="openContact" contactVariableName="Q_Pump01_Run" />
+          <VLink />
+          <emptyCell nbCells="9" />
+        </typeLine>
+      </networkLD>
+    </LDSource>
+  </program>
+</LDExchangeFile>

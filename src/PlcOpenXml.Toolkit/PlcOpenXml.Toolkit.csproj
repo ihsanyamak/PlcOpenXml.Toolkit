@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>PlcOpenXml.Toolkit</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+    <Description>Zero-dependency .NET 8 SDK for IEC 61131-3 PLCopen XML (CODESYS / EcoStruxure Machine Expert) parsing, surgical block extraction, semantic revision diffing, IEC direct-address memory overlap auditing, and Schneider Unity Pro / Control Expert (.XLD / .XSY) generation and parsing.</Description>
+  </PropertyGroup>
+</Project>

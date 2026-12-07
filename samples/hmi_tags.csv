@@ -1,0 +1,6 @@
+TagName;Address;DataType;Comment
+GVL_IO.xStartButton;%IX0.0;BOOL;Line start pushbutton
+GVL_IO.xPartSensor;%IX0.1;BOOL;Conveyor part presence
+GVL_IO.xMotorOut;%QX0.0;BOOL;Conveyor drive command
+GVL_IO.iLineSpeedRpm;%MW10;INT;Conveyor speed RPM
+GVL_IO.udiCycleCount;%MD10;UDINT;Total processed parts
